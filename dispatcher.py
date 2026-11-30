@@ -1,14 +1,11 @@
-from ride import Ride
+class RideDispatcher:
+    def process_ride_queue(self, ride_list):
+        print("--- Dispatching Ride Queue ---")
+        total_revenue = 0.0
 
-class PremiumRide(Ride):
-    def __init__(self, distance_km, snack):
-        super().__init__(distance_km)
+        for ride in ride_list:
+            ride.start_ride()
+            total_revenue += ride.calculate_fare()
+            ride.complete_ride()
 
-    def calculate_fare(self):
-        pass
-
-    def start_ride(self):
-        print(f"Starting VIP Premium Ride. Enjoy your snacks!")
-
-    def complete_ride(self):
-        print(f"=== VIP RECEIPT ===\nFare: php {self.calculate_fare():.2f}")
+        print(f"\nTotal Revenue for this batch: php{total_revenue:.2f}")
