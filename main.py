@@ -1,25 +1,34 @@
 from passenger import PassengerAccount
 from driver import DriverAccount
+from standard_ride import StandardRide
+from premium_ride import PremiumRide
+from dispatcher import RideDispatcher
 
-passenger = PassengerAccount("Alex")
-try:
-    passenger.top_up_wallet(-100)
-except ValueError as e:
-    print(f"Blocked negative top-up: {e}")
 
-try:
-    passenger.pay_for_ride(50)
-except ValueError as e:
-    print(f"Blocked payment without funds: {e}")
+def main():
+    passenger = PassengerAccount("Kamera", 1000.0)
+    driver = DriverAccount("Juan", "ABC-1234")
 
-passenger.top_up_wallet(200)
-passenger.pay_for_ride(50)
+    print("--- Account Initialization ---")
+    print(f"Passenger: {passenger.name} | Balance: php {passenger.get_balance():.2f}")
+    driver.add_rating(5.0)
+    print(driver.get_rating_info())
+    print()
 
-driver = DriverAccount("Sam", "ABC-1234")
-try:
-    driver.add_rating(10.0)
-except ValueError as e:
-    print(f"Blocked 10-star rating: {e}")
+    ride1 = StandardRide(5.0)
+    ride2 = StandardRide(12.5)
+    ride3 = PremiumRide(8.0, "Chips and Water")
+    ride4 = PremiumRide(15.0, "Pastries and Juice")
 
-driver.add_rating(4.5)
-print(driver.get_rating_info())
+    friday_night_queue = [ride1, ride2, ride3, ride4]
+
+    dispatcher = RideDispatcher()
+    dispatcher.process_ride_queue(friday_night_queue)
+
+    total_batch_fare = sum(ride.calculate_fare() for ride in friday_night_queue)
+    passenger.pay_for_ride(total_batch_fare)
+    print(f"Remaining Balance for {passenger.name}: php {passenger.get_balance():.2f}")
+
+
+if __name__ == "__main__":
+    main()
