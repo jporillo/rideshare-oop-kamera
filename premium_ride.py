@@ -1,16 +1,17 @@
-class PremiumRide:
-    def __init__(self, passenger, driver, distance_km, base_fare=50.0, per_km_rate=25.0, surcharge=100.0):
-        self.passenger = passenger
-        self.driver = driver
-        self.distance_km = distance_km
-        self.base_fare = base_fare
-        self.per_km_rate = per_km_rate
-        self.surcharge = surcharge
+from base_ride import Base_Ride
+
+
+class PremiumRide(Base_Ride):
+    def __init__(self, distance_km, base_rate=15.00, complimentary_snack="Croissant & Sparkling Water"):
+        super().__init__(distance_km)
+        self.__base_rate = base_rate
+        self.__complimentary_snack = complimentary_snack
 
     def calculate_fare(self):
-        return self.base_fare + (self.distance_km * self.per_km_rate) + self.surcharge
+        return self.__base_rate + (self.distance_km * 3.00)
 
-    def process_ride(self):
-        fare = self.calculate_fare()
-        self.passenger.pay_for_ride(fare)
-        print(f"Premium ride completed for {self.passenger.name} with {self.driver.name} ({self.distance_km} km) - Total Fare: P{fare:.2f}")
+    def complete_ride(self):
+        total_fare = self.calculate_fare()
+        print("=== VIP RECEIPT ===")
+        print(f"Total Fare: P{total_fare:.2f}")
+        print(f"Complimentary Snack: {self.__complimentary_snack}")
