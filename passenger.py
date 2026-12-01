@@ -1,7 +1,10 @@
 class PassengerAccount:
-    def __init__(self, name):
+    def __init__(self, name, balance=0.0):
         self.name = name
-        self.__wallet_balance = 0.0
+        self.__wallet_balance = balance
+
+    def get_balance(self):
+        return self.__wallet_balance
 
     def top_up_wallet(self, amount):
         if amount < 0:
