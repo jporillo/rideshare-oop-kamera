@@ -1,6 +1,6 @@
-from base_ride import Ride
+from base_ride import Base_Ride
 
-class StandardRide(Ride):
+class StandardRide(Base_Ride):
     def __init__(self, distance_km):
         super().__init__(distance_km)
         self.__base_rate = 5.00
