@@ -15,6 +15,4 @@ class Base_Ride(ABC):
     def complete_ride(self):
         pass
 
-
-# Retain the original class name for callers that import it directly.
 Ride = Base_Ride
